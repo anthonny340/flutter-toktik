@@ -1,0 +1,21 @@
+import 'package:toktik/domain/datasources/video_posts_datasource.dart';
+import 'package:toktik/domain/entities/video_post.dart';
+import 'package:toktik/domain/repositories/video_posts_repository.dart';
+
+class VideoPostsRespositoryImpl implements VideoPostsRepository {
+  final VideoPostsDatasource videosDatasource;
+
+  VideoPostsRespositoryImpl({
+    required this.videosDatasource,
+  });
+
+  @override
+  Future<List<VideoPost>> gerFavoriteVideosByUser(String userID) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<List<VideoPost>> getTrendingVideosByPage(int page) {
+    return videosDatasource.getTrendingVideosByPage(page);
+  }
+}
